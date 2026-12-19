@@ -26,9 +26,12 @@ This repository holds the web app: a landing page, a live monitoring console, an
 [Click here to visit my website](https://dischargeproof.netlify.app/)
 
 
+
 ## 🚀 TEAM NEXUS – DischargeProof
 
-[🌐 View Our Presentation](https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/)
+### SDG 9: Industry, Innovation and Infrastructure
+
+🌐 [View Our Presentation](https://kitadc173.github.io/Discharge.proof/)
 
 
 
