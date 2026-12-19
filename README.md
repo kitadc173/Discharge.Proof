@@ -26,11 +26,7 @@ This repository holds the web app: a landing page, a live monitoring console, an
 [Click here to visit my website](https://dischargeproof.netlify.app/)
 
 
-## 📊 Project Presentation – DischargeProof
 
-🚀 **TEAM NEXUS | SDG 9 – Industry, Innovation and Infrastructure**
-
-📥 [Download Project PPT](./TEAM_NEXUS_DischargeProof_SDG9_Observed_Filled_NoOverlap%20(1).pptx)
 
 
 
