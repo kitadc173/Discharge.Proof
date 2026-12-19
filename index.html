@@ -1,27 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07111f"><title>DischargeProof | TEAM NEXUS</title>
-<style>
-:root{--bg:#050b14;--panel:#0b1726;--line:rgba(92,225,255,.24);--cyan:#55e7ff;--blue:#658cff;--text:#eaf7ff;--muted:#91a9bc}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102e43 0,transparent 38%),radial-gradient(ellipse at 90% 100%,#171a3a 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{height:72px;padding:0 clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#06101bdc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em}.mark{width:34px;height:34px;border:1px solid var(--cyan);border-radius:10px;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 18px #55e7ff55}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;margin-top:3px}.topright{color:var(--muted);font-size:12px;letter-spacing:.12em}
-main{width:min(1440px,96vw);margin:28px auto 24px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px}.stage{min-width:0}.screen{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#07111d;box-shadow:0 20px 80px #0009,0 0 36px #2bdcff12;aspect-ratio:16/9;display:grid;place-items:center}.screen:before{content:"";position:absolute;inset:10px;border:1px solid #55e7ff16;border-radius:11px;pointer-events:none;z-index:1}.slide{width:100%;height:100%;object-fit:contain;display:block}.hud{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 4px}.counter{font-size:12px;color:var(--muted);letter-spacing:.13em;white-space:nowrap}.counter strong{color:var(--cyan);font-size:14px}.progress{height:3px;background:#172b3c;border-radius:10px;overflow:hidden;flex:1}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 12px var(--cyan);transition:width .25s}
-.controls{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#0b1a2a;color:var(--text);padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:650;transition:.2s}.btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 18px #55e7ff22}.btn.primary{background:linear-gradient(120deg,#0c6d83,#344d9b);border-color:#55e7ff88}.btn:disabled{opacity:.35;cursor:not-allowed}
-aside{border:1px solid var(--line);border-radius:16px;background:#091625aa;padding:12px;max-height:calc(100vh - 125px);overflow:auto}.asidehead{font-size:10px;letter-spacing:.2em;color:var(--muted);padding:4px 5px 12px}.thumb{display:flex;align-items:center;gap:9px;width:100%;padding:7px;margin:0 0 7px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);text-align:left;cursor:pointer}.thumb img{width:76px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;border:1px solid #284258}.thumb span{font-size:11px}.thumb.active{border-color:var(--cyan);background:#123044;color:#fff;box-shadow:inset 0 0 18px #55e7ff12}.hint{text-align:center;color:#6f899f;font-size:11px;margin:8px 0 28px}.hint kbd{border:1px solid #31506a;border-radius:4px;padding:2px 5px;color:#b9d5e8}
-@media(max-width:850px){main{grid-template-columns:1fr;margin-top:14px}.screen{border-radius:12px}aside{max-height:none;display:flex;gap:6px;overflow-x:auto;order:2}.asidehead{display:none}.thumb{flex:0 0 130px;display:block}.thumb img{width:100%}.thumb span{display:block;padding:5px 2px}.topright{display:none}.hud{flex-wrap:wrap}.progress{order:3;flex-basis:100%}}
-@media(max-width:480px){header{height:60px}.brand{font-size:12px}.controls .btn{padding:9px 11px}.screen{aspect-ratio:4/3}.counter{font-size:10px}}
-</style></head><body>
-<header><div class="brand"><div class="mark">N</div><div>TEAM NEXUS<small>SDG 9 · INDUSTRY & INNOVATION</small></div></div><div class="topright">PROJECT SHOWCASE&nbsp; / &nbsp;DISCHARGEPROOF</div></header>
-<main><section class="stage"><div class="screen"><img id="slide" class="slide" src="slides/slide-01.png" alt="DischargeProof presentation slide 1"></div><div class="hud"><div class="counter">SLIDE <strong id="current">01</strong> / <span id="total">13</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="controls"><button class="btn" id="prev" aria-label="Previous slide">← Prev</button><button class="btn primary" id="next">Next →</button><button class="btn" id="full" title="Fullscreen">⛶</button></div></div><div class="hint">Navigate with <kbd>←</kbd> <kbd>→</kbd> arrow keys · <kbd>F</kbd> fullscreen</div></section><aside><div class="asidehead">SLIDE NAVIGATION</div><div id="thumbs"></div></aside></main>
-<script>
-const slides=Array.from({length:13},(_,i)=>`slides/slide-${String(i+1).padStart(2,'0')}.png`);
-const titles=['Title','Team & Overview','SDG Alignment','Problem Statement','Tamil Nadu Survey','Existing Solutions','Proposed Solution','Methodology','Prototype','Testing & Results','Expected Impact','Challenges & Roadmap','Closing'];
-let index=0;const img=document.getElementById('slide'),cur=document.getElementById('current'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),thumbs=document.getElementById('thumbs');
-document.getElementById('total').textContent=String(slides.length).padStart(2,'0');
-slides.forEach((src,i)=>{const b=document.createElement('button');b.className='thumb';b.innerHTML=`<img src="${src}" alt=""><span>${String(i+1).padStart(2,'0')} · ${titles[i]||'Slide'}</span>`;b.addEventListener('click',()=>show(i));thumbs.appendChild(b)});
-function show(i){index=Math.max(0,Math.min(slides.length-1,i));img.src=slides[index];img.alt=`DischargeProof presentation slide ${index+1}`;cur.textContent=String(index+1).padStart(2,'0');bar.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;[...thumbs.children].forEach((b,n)=>{b.classList.toggle('active',n===index);if(n===index&&window.innerWidth<850)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
-prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));document.getElementById('full').addEventListener('click',()=>{const el=document.querySelector('.screen');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()});document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}if(e.key.toLowerCase()==='f'){const el=document.querySelector('.screen');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()}});show(0);
-</script></body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2efe9" />
+    <title>Your Name</title>
+    <meta name="description" content="Designer and creative developer. Brand, product and web for people building something worth looking at." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
