@@ -147,13 +147,7 @@ This system detects and diverts abnormal discharge. It does not clean wastewater
 
 ---
 
-## 🎯 SDG Alignment
 
-**Primary Goal:** SDG 9 – Industry, Innovation and Infrastructure
-
-**Related Goals:** SDG 6, SDG 12 and SDG 14.
-
----
 
 ## 👨‍💻 Developed By
 
